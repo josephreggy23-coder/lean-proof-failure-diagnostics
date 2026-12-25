@@ -2,12 +2,6 @@
 <p align="center"><img src=".github/banner-figure.png" alt="Failure-Mode Diagnostics for Language-Model Proof Attempts in Lean" width="100%"></p>
 <!-- /umbrella-banner -->
 
-<!-- /umbrella-banner -->
-
-<!-- /umbrella-banner -->
-
-<!-- /umbrella-banner -->
-
 # Lean Proof Diagnostics Explorer
 
 > Turn Lean compiler feedback into a compact, reproducible failure analysis.
