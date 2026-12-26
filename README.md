@@ -29,10 +29,10 @@ autoformalization project:
 {"item_id":"zero_mul","phase":"repair","round":1,"accepted":false,"diagnostics":"unknown tactic","elapsed_seconds":0.18}
 ```
 
-Only `item_id` and `accepted` are required. Missing optional fields are handled
-gracefully, so old experiment logs remain usable. When present, `round` and
-`elapsed_seconds` must be non-negative; malformed measurements are rejected
-instead of silently distorting a report.
+Only `item_id` and `accepted` (a JSON boolean) are required. Missing optional fields are handled
+gracefully, so old experiment logs remain usable. When present, `round` must be a
+non-negative integer and `elapsed_seconds` a non-negative number; malformed
+measurements are rejected instead of silently distorting a report.
 
 ## Failure taxonomy
 
