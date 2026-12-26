@@ -1,3 +1,5 @@
+"""Tests for the diagnostics analyzer, report rendering, and command line."""
+
 import json
 import subprocess
 import sys
