@@ -25,6 +25,16 @@ class AnalyzerTests(unittest.TestCase):
         )
         self.assertEqual(classify_diagnostic("something novel"), "other")
 
+    def test_classifier_uses_first_matching_rule(self):
+        self.assertEqual(
+            classify_diagnostic("type mismatch; declaration uses 'sorry'"),
+            "placeholder_proof",
+        )
+        self.assertEqual(
+            classify_diagnostic("unsolved goals: (deterministic) timeout, maximum heartbeats reached"),
+            "timeout",
+        )
+
     def test_summary_is_example_level_and_counts_repair_gain(self):
         summary = analyze([
             {"item_id": "a", "accepted": True, "round": 0, "elapsed_seconds": 0.1},
