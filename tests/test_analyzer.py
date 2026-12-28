@@ -67,6 +67,15 @@ class AnalyzerTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "round"):
                 load_attempts(path)
 
+    def test_load_attempts_skips_blank_lines_and_reports_missing_fields(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "attempts.jsonl"
+            path.write_text('{"item_id":"x","accepted":true}\n\n', encoding="utf-8")
+            self.assertEqual(len(load_attempts(path)), 1)
+            path.write_text('\n{"item_id":"x"}\n', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "line 2: missing .*accepted"):
+                load_attempts(path)
+
     def test_cli_quality_gate_flags_uncategorized_diagnostics(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "unknown.jsonl"
