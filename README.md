@@ -34,6 +34,13 @@ gracefully, so old experiment logs remain usable. When present, `round` must be 
 non-negative integer and `elapsed_seconds` a non-negative number; malformed
 measurements are rejected instead of silently distorting a report.
 
+| Optional field | Used for | When missing |
+| --- | --- | --- |
+| `phase` | attempt-phase counts | counted as `unspecified` |
+| `round` | ordering attempts within an example | treated as `0` |
+| `diagnostics` | failure classification of rejected attempts | classified as `other` |
+| `elapsed_seconds` | total Lean checking time | treated as `0` |
+
 ## Failure taxonomy
 
 | Category | Typical Lean signal |
