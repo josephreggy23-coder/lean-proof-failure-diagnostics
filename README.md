@@ -102,6 +102,10 @@ Request the same summary as machine-readable JSON for plotting or a notebook:
 python -m proof_diagnostics examples/real_controlled_attempts.jsonl --format json
 ```
 
+The JSON object holds the outcome counts and rates, `verification_seconds`, and
+three count maps: `phase_counts`, `example_outcomes`, and `failure_categories`.
+Rates are fractions between 0 and 1, not percentages.
+
 Use the quality gate in CI or a data-cleaning pass to surface diagnostics that
 need a deliberate taxonomy decision:
 
